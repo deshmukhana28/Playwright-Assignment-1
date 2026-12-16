@@ -1,9 +1,16 @@
 name: Playwright Tests
 on:
   push:
-    branches: [ main, master, Assignment_2 ]
+    branches:
+      - main
+      - master
+      - Assignment_2
+      - Assignment_3
   pull_request:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
+  workflow_dispatch:
 jobs:
   test:
     timeout-minutes: 60
