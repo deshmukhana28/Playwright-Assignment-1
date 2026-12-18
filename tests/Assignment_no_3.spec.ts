@@ -7,11 +7,11 @@ test('Verify assigment no 3', async({page})=>
  await page.getByPlaceholder('you@email.com').fill('anudeshmukh@gmail.com');
  await page.locator('input#password').fill('Anu@2026');
  await page.getByRole('button', {name: 'Sign In'}).click();
- 
+ await expect(page.getByTestId('nav-events')).toBeVisible();
  await page.getByTestId('nav-events').click();
 // Confirm the Upcoming Events heading is visible.
  await expect(page.getByRole('heading',{name: 'Upcoming Events'})).toBeVisible();
- await page.getByRole('heading',{name: 'Upcoming Events'}).screenshot({path:"sc.png"});
+
 // Use several locator strategies on the filter area: search for World, choose category Conference, and choose city Hyderabad.
 await page.locator('select').first().selectOption('Conference');
 await expect(page.locator('select').first()).toHaveValue('Conference');
