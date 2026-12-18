@@ -9,6 +9,7 @@ on:
       - Assignment_2
       - 'feature/**'
 
+      - Assignment_3
   pull_request:
     branches:
       - main
