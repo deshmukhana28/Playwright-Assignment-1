@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-test.only('test for Assignment no 5', async({page}) =>
+test('test for Assignment no 5', async({page}) =>
 {
     const useremail:string = 'anudeshmukh@gmail.com';
     const expectedTitles = ['Holi Mela - Delhi',
