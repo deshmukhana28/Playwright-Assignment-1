@@ -3,7 +3,7 @@ import {test, expect} from '@playwright/test';
 test('Verify assigment no 3', async({page})=>
 {
 // Sign in and open the Events page from Browse Events.
- await page.goto('https://eventhub.rahulshettyacademy.com/login');
+ await page.goto('/login');
  await page.getByPlaceholder('you@email.com').fill('anudeshmukh@gmail.com');
  await page.locator('input#password').fill('Anu@2026');
  await page.getByRole('button', {name: 'Sign In'}).click();

@@ -27,7 +27,8 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: 'https://eventhub.rahulshettyacademy.com',
-    actionTimeout:2000,
+    actionTimeout:10000,
+    navigationTimeout: 30000,
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     headless: false

@@ -4,7 +4,7 @@ test('test for Assignment no 4', async({page})=>
     const useremail:string = 'anudeshmukh@gmail.com';
     const useremail2:string = 'rushi@gmail.com';
 // Sign in and create a first booking by filtering for Conference events in Hyderabad with search text World, selecting quantity 1, and completing checkout with deterministic customer details.
-  await page.goto('https://eventhub.rahulshettyacademy.com/login');
+  await page.goto('/login');
   await page.getByRole('textbox', { name: 'Email' }).fill(useremail);
   await page.getByRole('textbox', { name: 'Password' }).fill('Anu@2026');
   await page.getByRole('button', { name: 'Sign In' }).click();
