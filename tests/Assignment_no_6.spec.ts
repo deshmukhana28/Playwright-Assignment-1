@@ -121,22 +121,15 @@ await expect(cards.filter({hasText: otherLiveCardBooking?.bookingRef})).toBeVisi
 // Open View Details for the patched card and confirm navigation uses the preserved booking id.
 // Intercept the detail response for that same booking id so the detail fields stay aligned with the patched list values for reference, title, tickets, and total, while at least one real field such as customer email remains unchanged.
 
-let originalDetailBooking;
-
-const detailResponsePromise = page.waitForResponse(
-  response =>
-    response.url().includes(`/api/bookings/${patchedBooking.id}`) &&
-    response.request().method() === 'GET'
-);
-
 await page.route(
   `**/api/bookings/${patchedBooking.id}`,
   async route => {
     const response = await route.fetch();
     const detailResponse = await response.json();
-
-    // Capture original booking data
-    originalDetailBooking = detailResponse.data;
+    const originalDetailBooking = detailResponse.data ?? {};
+    const originalEvent = originalDetailBooking.event ?? patchedBooking.event;
+    const originalEmail =
+      originalDetailBooking.customerEmail ?? patchedBooking.customerEmail;
 
     // Patch only the required fields
     await route.fulfill({
@@ -144,12 +137,14 @@ await page.route(
       json: {
         ...detailResponse,
         data: {
+          ...patchedBooking,
           ...originalDetailBooking,
           bookingRef: patchedBooking.bookingRef,
           quantity: patchedBooking.quantity,
           totalPrice: patchedBooking.totalPrice,
+          customerEmail: originalEmail,
           event: {
-            ...originalDetailBooking.event,
+            ...originalEvent,
             title: patchedBooking.event.title
           }
         }

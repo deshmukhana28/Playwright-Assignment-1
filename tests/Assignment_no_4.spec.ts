@@ -13,8 +13,10 @@ test('test for Assignment no 4', async({page})=>
   await page.getByRole('textbox', { name: 'Search events, venues…' }).fill('world');
   await page.getByRole('combobox').first().selectOption('Conference');
   await page.getByRole('combobox').nth(1).selectOption('Hyderabad');
+  await expect(page.getByRole('heading', { name: 'World Tech Summit' })).toBeVisible();
   await page.getByTestId('book-now-btn').first().click();
 
+  await expect(page.getByRole('heading', { name: 'World Tech Summit' })).toBeVisible();
   await expect(page.locator('#ticket-count')).toContainText('1', {timeout:7000});
   await page.getByRole('textbox', { name: 'Full Name*' }).fill('Anupama');
   await page.getByTestId('customer-email').fill(useremail);
@@ -42,7 +44,9 @@ expect(firstBookingTicketCount).toBe('1');
   await page.getByRole('textbox', { name: 'Search events, venues…' }).fill('Dilli');
   await page.getByRole('combobox').first().selectOption('Festival');
   await page.getByRole('combobox').nth(1).selectOption('Delhi');
+  await expect(page.getByRole('heading', { name: 'Dilli Diwali Mela' })).toBeVisible();
   await page.getByTestId('book-now-btn').first().click();
+  await expect(page.getByRole('heading', { name: 'Dilli Diwali Mela' })).toBeVisible();
   await expect(page.locator('#ticket-count')).toContainText('1');
   await page.getByRole('button', { name: '+' }).click();
   await expect(page.locator('#ticket-count')).toHaveText('2');
