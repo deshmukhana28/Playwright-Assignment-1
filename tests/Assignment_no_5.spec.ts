@@ -147,7 +147,7 @@ test('test for Assignment no 5', async({page}) =>
    
     // Open Book Now from the remaining card and confirm the detail page path, title, price, venue/city, and available seats match the stored mock record.
     await cards.first().getByRole('link', {name: 'Book Now'}).click();
-    await expect(page).toHaveURL(/\/events\/1$/);
+    await expect(page).toHaveURL(/\/events\/285$/);
     await page.screenshot({path: 'openenevtPage.png'});
   //await expect(page.getByRole('heading', { name: 'Book Tickets', level: 2 })).toBeVisible();
 
