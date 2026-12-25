@@ -1,5 +1,5 @@
 import {test, expect} from '@playwright/test';
-test('test for Assignment no 6', async({page})=>
+test.only('test for Assignment no 6', async({page})=>
 {
    const useremail:string = 'anudeshmukh@gmail.com';
 // Sign in and confirm the My Bookings navigation is available.
@@ -17,38 +17,38 @@ const fakeResponse = {
     "success": true,
     "data": [
         {
-            "id": 111356,
-            "eventId": 283,
+            "id": 111969,
+            "eventId": 285,
             "userId": 17164,
-            "customerName": "Anupama",
+            "customerName": "Anu",
             "customerEmail": "anudeshmukh@gmail.com",
-            "customerPhone": "+918669467785",
+            "customerPhone": "+919999999999",
             "quantity": 2,
-            "totalPrice": "3000",
+            "totalPrice": "500",
             "status": "confirmed",
-            "bookingRef": "A-RUSH47",
-            "createdAt": "2026-12-19T14:28:44.924Z",
-            "updatedAt": "2026-12-19T14:28:44.924Z",
+            "bookingRef": "D-ANUO0S",
+            "createdAt": "2026-12-20T14:10:46.239Z",
+            "updatedAt": "2026-12-20T14:10:46.239Z",
             "event": {
-                "id": 283,
-                "title": "AI Tech Summit",
-                "description": "A premier technology conference bringing together 500+ industry leaders, startup founders, and engineers for two days of keynotes, workshops, and networking. Topics include AI/ML, cloud infrastructure, DevSecOps, and the future of the Indian tech ecosystem.",
-                "category": "Conference",
-                "venue": "Hyderabad, Hitech city",
-                "city": "Hyderabad",
-                "eventDate": "2026-04-18T09:00:00.000Z",
-                "price": "1500",
-                "totalSeats": 500,
+                "id": 285,
+                "title": "Pune Mela 2027",
+                "description": "Celebrate the Festival of Lights at the grandest Diwali Mela in North India. Enjoy 200+ stalls of artisanal crafts, street food, folk performances, fireworks, and cultural showcases spanning three vibrant evenings.",
+                "category": "Festival",
+                "venue": "Pragati Maidan Exhibition Grounds",
+                "city": "Pune",
+                "eventDate": "2026-10-20T17:00:00.000Z",
+                "price": "300",
+                "totalSeats": 10000,
                 "availableSeats": 8,
-                "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800",
+                "imageUrl": "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=800",
                 "isStatic": true,
                 "userId": null,
-                "createdAt": "2026-09-14T02:39:14.852Z",
-                "updatedAt": "2026-10-15T09:57:28.825Z"
+                "createdAt": "2026-09-14T02:39:14.874Z",
+                "updatedAt": "2026-11-15T09:02:15.239Z"
             }
         },
         {
-            "id": 111355,
+            "id": 111967,
             "eventId": 283,
             "userId": 17164,
             "customerName": "Anupama",
@@ -57,9 +57,9 @@ const fakeResponse = {
             "quantity": 1,
             "totalPrice": "1500",
             "status": "confirmed",
-            "bookingRef": "W-9VRUQE",
-            "createdAt": "2026-12-19T14:28:32.032Z",
-            "updatedAt": "2026-12-19T14:28:32.032Z",
+            "bookingRef": "W-NIT6IE",
+            "createdAt": "2026-12-20T14:10:31.367Z",
+            "updatedAt": "2026-12-20T14:10:31.367Z",
             "event": {
                 "id": 283,
                 "title": "World Tech Summit",
@@ -96,7 +96,7 @@ await page.route("https://api.eventhub.rahulshettyacademy.com/api/bookings?page=
 );
 // Store the patched booking object for later checks, then open My Bookings and confirm the My Bookings heading is visible.
 const patchedBooking = fakeResponse.data.find(
-    data1 => data1.id === 111356
+    data1 => data1.id === 111969
 );
 expect(patchedBooking).toBeDefined();
 if(!patchedBooking)
@@ -121,6 +121,13 @@ await expect(cards.filter({hasText: otherLiveCardBooking?.bookingRef})).toBeVisi
 // Open View Details for the patched card and confirm navigation uses the preserved booking id.
 // Intercept the detail response for that same booking id so the detail fields stay aligned with the patched list values for reference, title, tickets, and total, while at least one real field such as customer email remains unchanged.
 
+let originalDetailBooking;
+
+const detailResponsePromise = page.waitForResponse(
+  response =>
+    response.url().includes(`/api/bookings/${patchedBooking.id}`) &&
+    response.request().method() === 'GET'
+);
 await page.route(
   `**/api/bookings/${patchedBooking.id}`,
   async route => {
