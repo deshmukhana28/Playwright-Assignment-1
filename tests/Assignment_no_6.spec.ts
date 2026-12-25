@@ -122,7 +122,7 @@ await expect(cards.filter({hasText: otherLiveCardBooking?.bookingRef})).toBeVisi
 // Intercept the detail response for that same booking id so the detail fields stay aligned with the patched list values for reference, title, tickets, and total, while at least one real field such as customer email remains unchanged.
 
 let originalDetailBooking;
-
+let originalEmail: any;
 const detailResponsePromise = page.waitForResponse(
   response =>
     response.url().includes(`/api/bookings/${patchedBooking.id}`) &&
@@ -135,7 +135,7 @@ await page.route(
     const detailResponse = await response.json();
     const originalDetailBooking = detailResponse.data ?? {};
     const originalEvent = originalDetailBooking.event ?? patchedBooking.event;
-    const originalEmail =
+    originalEmail =
       originalDetailBooking.customerEmail ?? patchedBooking.customerEmail;
 
     // Patch only the required fields
@@ -168,8 +168,8 @@ const totalAtDetailPage = await page.locator('span').filter({hasText: 'Total Pai
 await expect(page.locator('.text-2xl.font-bold.text-gray-900')).toHaveText(patchedBooking.event.title);
 await expect(page.locator('span').filter({hasText: 'Tickets'}).locator('..').locator('span').last()).toHaveText(`${patchedBooking.quantity}`);
 await expect(page.locator('span').filter({hasText: 'Total Paid'}).locator('..').locator('span').last()).toHaveText(`$${formattedPrice}`); 
-//DOUBT: need a guidance on how to compare email with original email************************************************
-await expect(page.locator('span').filter({hasText: 'Email'}).locator('..').locator('span').last()).toHaveText(patchedBooking.customerEmail);
+
+await expect(page.locator('span').filter({hasText: 'Email'}).locator('..').locator('span').last()).toHaveText(originalEmail);
 // Return to My Bookings, re-find the same card by patched reference, and confirm the total still matches the detail page.
 await page.getByTestId('nav-bookings').click();
 const cardredefind = cards.filter( {hasText: patchedBooking.bookingRef});
